@@ -23,6 +23,11 @@
     "examples": [
         "[Ee]xamples/*/*.ino"
     ],
+    "export": {
+        "exclude": [
+            "console"
+        ]
+    },
     "build": {
         "libLDFMode": "chain+"
     },

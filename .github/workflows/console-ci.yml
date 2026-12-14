@@ -1,0 +1,63 @@
+name: Console CI
+
+on:
+  push:
+    paths:
+      - 'console/**'
+      - 'docs/companion-app/**'
+      - '.github/workflows/console-ci.yml'
+
+  pull_request:
+    paths:
+      - 'console/**'
+      - 'docs/companion-app/**'
+      - '.github/workflows/console-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  console:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # BUILD-SRC-DIFF (NFR-03): the console must not need a change to the library.
+      - name: Console changes leave the library untouched
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          changed=$(git diff --name-only "origin/${BASE_REF}...HEAD")
+          if echo "$changed" | grep -q '^console/' && echo "$changed" | grep -q '^src/'; then
+            echo "::error::This change touches both console/ and src/. The console must work with the library as it is (NFR-03)."
+            echo "$changed" | grep '^src/'
+            exit 1
+          fi
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: console/backend/go.mod
+          cache-dependency-path: console/backend/go.sum
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: console/web/package-lock.json
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install the test browser
+        working-directory: console/tests
+        run: uv run playwright install --with-deps chromium
+
+      - name: Build and test
+        run: make -C console build test
+
+      - name: Build leaves the tree clean
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"
