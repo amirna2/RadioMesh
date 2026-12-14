@@ -3,6 +3,7 @@ module radiomesh/console/backend
 go 1.26.0
 
 require (
+	github.com/coder/websocket v1.8.16
 	github.com/eclipse/paho.mqtt.golang v1.5.2
 	github.com/mochi-mqtt/server/v2 v2.7.9
 	modernc.org/sqlite v1.64.0
