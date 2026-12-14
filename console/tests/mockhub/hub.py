@@ -62,9 +62,14 @@ class MockHub:
         self._connected.clear()
         self._stop.clear()
         self._started_at = time.monotonic()
-        client.connect(self.host, self.port, keepalive=KEEPALIVE_S)
-        client.loop_start()
+        # Set before connecting: the connect callback builds the status from it.
         self._client = client
+        try:
+            client.connect(self.host, self.port, keepalive=KEEPALIVE_S)
+        except OSError:
+            self._client = None
+            raise
+        client.loop_start()
         if not self._connected.wait(10):
             self._abandon()
             raise RuntimeError(f"mock hub could not connect to {self.host}:{self.port}")

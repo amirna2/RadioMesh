@@ -1,0 +1,264 @@
+/*
+ * RadioMesh Console. System fonts only: the console runs with no internet access.
+ * Palette: fog (page), chart paper (surfaces), deep-water ink, with beacon green for a hub
+ * that is heard and rust for one that is not.
+ */
+:root {
+  --fog: #e9eef0;
+  --paper: #fbfcfc;
+  --ink: #12262f;
+  --ink-soft: #4d626b;
+  --line: #c5d0d4;
+  --heard: #0a7350;
+  --silent: #a8401b;
+  --band: #2f6f8f;
+
+  --text: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+  --data: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fog);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.page {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 4rem;
+}
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Connection to the console itself. */
+.link {
+  margin: 0;
+  font-weight: 600;
+}
+
+.link::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.45em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.link-up {
+  color: var(--heard);
+}
+
+.link-down {
+  color: var(--silent);
+}
+
+.caption,
+.empty {
+  margin: 0 0 0.75rem;
+  color: var(--ink-soft);
+}
+
+.empty {
+  max-width: 60ch;
+  padding: 1rem 0;
+}
+
+.notice {
+  max-width: 70ch;
+  margin: 0 0 0.75rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--silent);
+  background: var(--paper);
+}
+
+.id {
+  font-family: var(--data);
+  font-size: 0.9375em;
+}
+
+/* Hubs: one line each; the left edge says whether the hub is heard. */
+.hubs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(8rem, 1.2fr) 7rem 3fr;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 6px solid var(--heard);
+  background: var(--paper);
+}
+
+.hub + .hub {
+  margin-top: 0.4rem;
+}
+
+.hub-offline {
+  border-left-color: var(--silent);
+}
+
+.hub-offline .hub-name,
+.hub-offline .hub-id,
+.hub-offline .hub-facts {
+  color: var(--ink-soft);
+}
+
+.hub-state {
+  font-weight: 600;
+  color: var(--heard);
+}
+
+.hub-offline .hub-state {
+  color: var(--silent);
+}
+
+.hub-name {
+  font-weight: 600;
+}
+
+.hub-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+}
+
+.hub-facts div {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.hub-facts dt {
+  color: var(--ink-soft);
+}
+
+.hub-facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Frames. */
+.table-scroll {
+  overflow-x: auto;
+  background: var(--paper);
+}
+
+.frames {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.frames th,
+.frames td {
+  padding: 0.4rem 0.75rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.frames th {
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.frames td {
+  border-bottom: 1px solid var(--line);
+}
+
+.frames .num {
+  text-align: right;
+}
+
+.frames .payload {
+  color: var(--ink-soft);
+}
+
+/* The newest frame is marked briefly so the eye finds where the list moved. */
+.frames tbody tr:first-child {
+  animation: arrived 1.2s ease-out;
+}
+
+@keyframes arrived {
+  from {
+    background: color-mix(in srgb, var(--band) 22%, var(--paper));
+  }
+  to {
+    background: transparent;
+  }
+}
+
+.signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.signal-track {
+  width: 4.5rem;
+  height: 0.5rem;
+  background: var(--fog);
+  border: 1px solid var(--line);
+}
+
+.signal-level {
+  display: block;
+  height: 100%;
+  background: var(--band);
+}
+
+:focus-visible {
+  outline: 3px solid var(--band);
+  outline-offset: 2px;
+}
+
+@media (max-width: 44rem) {
+  .hub {
+    grid-template-columns: 5.5rem 1fr;
+  }
+
+  .hub-facts {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frames tbody tr:first-child {
+    animation: none;
+  }
+}

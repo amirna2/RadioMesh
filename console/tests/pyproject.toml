@@ -19,4 +19,9 @@ package = false
 pythonpath = ["."]
 testpaths = ["conformance", "system", "e2e", "scenarios"]
 addopts = "-ra"
-filterwarnings = ["error"]
+# Warnings fail the run. The one exception is raised inside the pytest-base-url plugin
+# (a dependency of pytest-playwright) about its own fixture, not about this code.
+filterwarnings = [
+    "error",
+    "ignore:Session-scoped fixtures defined as instance methods are deprecated:pytest.PytestRemovedIn10Warning",
+]
