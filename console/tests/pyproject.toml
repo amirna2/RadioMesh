@@ -19,3 +19,4 @@ package = false
 pythonpath = ["."]
 testpaths = ["conformance", "system", "e2e", "scenarios"]
 addopts = "-ra"
+filterwarnings = ["error"]

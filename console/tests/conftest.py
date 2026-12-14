@@ -74,7 +74,8 @@ class Backend:
                     ready.set()
             ready.set()  # the process ended; stop waiting
 
-        threading.Thread(target=drain, daemon=True).start()
+        self._drain = threading.Thread(target=drain, daemon=True)
+        self._drain.start()
         self._proc = proc
         if not ready.wait(10) or proc.poll() is not None:
             self.stop()
@@ -91,6 +92,8 @@ class Backend:
             except subprocess.TimeoutExpired:
                 proc.kill()
                 proc.wait()
+        self._drain.join(5)
+        proc.stderr.close()
 
     def restart(self) -> None:
         """Stop and start again on the same ports and the same data directory."""
