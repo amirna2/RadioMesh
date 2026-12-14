@@ -1,0 +1,13 @@
+# Milestone 1: a hub comes online, a device's frames arrive, the hub goes away.
+# Device and hub IDs are quoted so YAML never reads one as a number.
+name: frames arrive live
+hub: { id: "A1B2C3D4" }
+devices:
+  - { id: "0000AB01", interval_s: 1 }
+steps:
+  - power_on: hub
+  - expect_hub: { online: true, within_s: 5 }
+  - power_on: "0000AB01"
+  - expect_frames: { device: "0000AB01", at_least: 3, within_s: 10 }
+  - power_off: hub
+  - expect_hub: { online: false, within_s: 30 }

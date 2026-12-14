@@ -1,0 +1,27 @@
+[project]
+name = "rmconsole-tests"
+version = "0.1.0"
+description = "Mock hub and black-box tests for the RadioMesh Console"
+requires-python = ">=3.12"
+dependencies = [
+    "paho-mqtt>=2.1,<3",
+    "pytest>=8",
+    "pytest-playwright>=0.5",
+    "pyyaml>=6",
+    "requests>=2.31",
+    "websockets>=13",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["conformance", "system", "e2e", "scenarios"]
+addopts = "-ra"
+# Warnings fail the run. The one exception is raised inside the pytest-base-url plugin
+# (a dependency of pytest-playwright) about its own fixture, not about this code.
+filterwarnings = [
+    "error",
+    "ignore:Session-scoped fixtures defined as instance methods are deprecated:pytest.PytestRemovedIn10Warning",
+]

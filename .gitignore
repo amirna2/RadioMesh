@@ -19,3 +19,12 @@ AI_DEVELOPER.md
 # AI session working documents (plans, handoffs) — local only.
 # Durable design documents live in docs/architecture/.
 docs/superpowers/
+
+# RadioMesh Console (console/): build outputs and local data
+console/bin/
+console/web/node_modules/
+console/backend/internal/api/webdist/*
+!console/backend/internal/api/webdist/.gitkeep
+console/tests/.venv/
+console/tests/.pytest_cache/
+rmconsole-data/
