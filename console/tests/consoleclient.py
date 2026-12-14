@@ -1,4 +1,7 @@
-"""Helpers for tests that use the console only through its HTTP API and WebSocket."""
+"""A small client for the console's HTTP API and WebSocket.
+
+`backend` is anything with an `http_url` attribute, such as the test fixture.
+"""
 
 import json
 import threading
@@ -23,7 +26,8 @@ class EventStream:
     def __init__(self, backend):
         self.events: list[dict] = []
         self._lock = threading.Lock()
-        self._connection = connect(backend.ws_url, open_timeout=5)
+        ws_url = "ws" + backend.http_url.removeprefix("http") + "/api/v1/events"
+        self._connection = connect(ws_url, open_timeout=5)
         self._ws = self._connection.__enter__()
         self._thread = threading.Thread(target=self._read, daemon=True)
         self._thread.start()

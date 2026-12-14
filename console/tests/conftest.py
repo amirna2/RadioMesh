@@ -48,7 +48,6 @@ class Backend:
         self.mqtt_host = "127.0.0.1"
         self.mqtt_port = free_port()
         self.http_url = f"http://127.0.0.1:{self.http_port}"
-        self.ws_url = f"ws://127.0.0.1:{self.http_port}/api/v1/events"
         self.log: list[str] = []
         self._proc: subprocess.Popen | None = None
 

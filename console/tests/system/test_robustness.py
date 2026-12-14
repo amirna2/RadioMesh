@@ -4,8 +4,8 @@ import json
 
 import paho.mqtt.publish as publish
 
+from consoleclient import EventStream, find_hub, get_hubs
 from conftest import MOCK_HUB_ID, wait_until
-from helpers import EventStream, find_hub, get_hubs
 
 
 def test_malformed_ignored(backend, mock_hub):

@@ -1,7 +1,7 @@
 """IT-EXTERNAL-SUB: the frame stream is open to any MQTT client (REQ-19)."""
 
+from consoleclient import EventStream, find_hub
 from conftest import MOCK_HUB_ID, wait_until
-from helpers import EventStream, find_hub
 
 
 def test_stock_client_sees_frames(backend, mock_hub, make_observer):

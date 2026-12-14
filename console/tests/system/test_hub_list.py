@@ -2,8 +2,8 @@
 
 import time
 
+from consoleclient import EventStream, find_hub, get_hubs
 from conftest import MOCK_HUB_ID, wait_until
-from helpers import EventStream, find_hub, get_hubs
 
 
 def test_no_hubs_at_first(backend):
