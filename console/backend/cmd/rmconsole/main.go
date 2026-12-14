@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"flag"
+	"fmt"
 	"log"
 	"net"
 	"net/http"
@@ -43,12 +44,12 @@ func run(httpAddr, mqttAddr, dataDir string) error {
 
 	httpListener, err := net.Listen("tcp", httpAddr)
 	if err != nil {
-		return err
+		return listenError(err, "web app", httpAddr, "--http")
 	}
 	b, err := broker.Start(mqttAddr, in.Handle)
 	if err != nil {
 		httpListener.Close()
-		return err
+		return listenError(err, "MQTT broker", mqttAddr, "--mqtt")
 	}
 	defer b.Close()
 
@@ -74,4 +75,14 @@ func run(httpAddr, mqttAddr, dataDir string) error {
 		return err
 	}
 	return nil
+}
+
+// listenError says what to do when an address cannot be listened on.
+func listenError(err error, what, addr, flagName string) error {
+	if errors.Is(err, syscall.EADDRINUSE) {
+		return fmt.Errorf("cannot start the %s on %s: the address is already in use by another "+
+			"program. Stop that program, or choose another address with %s <address>",
+			what, addr, flagName)
+	}
+	return fmt.Errorf("cannot start the %s on %s: %w", what, addr, err)
 }

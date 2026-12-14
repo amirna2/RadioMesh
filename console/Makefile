@@ -28,8 +28,9 @@ test-go:
 test-py:
 	cd tests && uv run playwright install chromium && uv run pytest
 
+# Pass flags with ARGS, e.g. make run ARGS="--http :8090"
 run: build
-	$(BIN)
+	$(BIN) $(ARGS)
 
 clean:
 	rm -rf bin web/node_modules

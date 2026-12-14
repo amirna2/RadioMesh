@@ -25,13 +25,22 @@ make -C console build     # builds the web app, then console/bin/rmconsole
 make -C console run       # builds, then starts it
 ```
 
-Then open <http://localhost:8080>.
+Then open <http://localhost:8080>. The console prints the addresses it is listening on when it
+starts; if it does not print them, it did not start.
 
 | Flag | Default | Meaning |
 |---|---|---|
 | `--http` | `:8080` | Address of the web app and HTTP API. |
 | `--mqtt` | `:1883` | Address of the MQTT broker hubs connect to. |
 | `--data` | `./rmconsole-data` | Directory for the console's data. |
+
+If another program already uses port 8080 or 1883, the console says so and stops. Give it another
+address, and point the mock hub at the same MQTT port:
+
+```sh
+make -C console run ARGS="--http :8090 --mqtt :1884"
+uv run python -m mockhub --port 1884 --hub A1B2C3D4 --devices 3 --interval 2   # in console/tests
+```
 
 ## Try it without hardware
 
